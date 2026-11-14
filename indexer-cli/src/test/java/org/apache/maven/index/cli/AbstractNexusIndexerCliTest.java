@@ -24,8 +24,6 @@ import java.nio.file.Path;
 import java.util.Random;
 
 import org.codehaus.plexus.util.FileUtils;
-import org.eclipse.sisu.launch.InjectedTest;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -33,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public abstract class AbstractNexusIndexerCliTest extends InjectedTest {
+public abstract class AbstractNexusIndexerCliTest {
 
     private static final long rand = new Random().nextLong();
 
@@ -55,10 +53,7 @@ public abstract class AbstractNexusIndexerCliTest extends InjectedTest {
     protected OutputStream out;
 
     @BeforeEach
-    @Override
     public void setUp() throws Exception {
-        super.setUp();
-
         out = new OutputStream() {
 
             private StringBuilder buf = new StringBuilder();
@@ -83,10 +78,8 @@ public abstract class AbstractNexusIndexerCliTest extends InjectedTest {
         FileUtils.deleteDirectory(UNPACK_DIR);
     }
 
-    @AfterEach
-    @Override
-    public void tearDown() throws Exception {
-        super.tearDown();
+    protected static String getBasedir() {
+        return System.getProperty("basedir", Path.of("").toAbsolutePath().toString());
     }
 
     protected Path getTestFile(String path) {

@@ -18,8 +18,6 @@
  */
 package org.apache.maven.search.backend.indexer.internal;
 
-import javax.inject.Inject;
-
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -37,6 +35,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import org.apache.maven.api.di.Inject;
+import org.apache.maven.di.Injector;
 import org.apache.maven.index.Indexer;
 import org.apache.maven.index.context.IndexCreator;
 import org.apache.maven.index.context.IndexingContext;
@@ -51,7 +51,6 @@ import org.apache.maven.search.api.SearchResponse;
 import org.apache.maven.search.api.request.FieldQuery;
 import org.apache.maven.search.backend.indexer.IndexerCoreSearchBackend;
 import org.apache.maven.search.backend.indexer.IndexerCoreSearchBackendFactory;
-import org.eclipse.sisu.launch.InjectedTest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
@@ -62,7 +61,7 @@ import static org.apache.maven.search.api.request.BooleanQuery.and;
 import static org.apache.maven.search.api.request.Query.query;
 
 @Disabled("This is not a test, is more a showcase")
-class IndexerCoreSearchBackendImplTest extends InjectedTest {
+class IndexerCoreSearchBackendImplTest {
     @Inject
     private Indexer indexer;
 
@@ -131,6 +130,7 @@ class IndexerCoreSearchBackendImplTest extends InjectedTest {
 
     @BeforeEach
     void prepareAndUpdateBackend() throws Exception {
+        Injector.create().discover(getClass().getClassLoader()).injectInstance(this);
         // Files where local cache is (if any) and Lucene Index should be located
         Path centralLocalCache = Path.of("target/central-cache");
         Path centralIndexDir = Path.of("target/central-index");

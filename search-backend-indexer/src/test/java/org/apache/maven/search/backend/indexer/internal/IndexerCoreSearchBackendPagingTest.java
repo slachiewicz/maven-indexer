@@ -18,14 +18,14 @@
  */
 package org.apache.maven.search.backend.indexer.internal;
 
-import javax.inject.Inject;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.maven.api.di.Inject;
+import org.apache.maven.di.Injector;
 import org.apache.maven.index.Indexer;
 import org.apache.maven.index.context.IndexCreator;
 import org.apache.maven.index.context.IndexingContext;
@@ -34,7 +34,6 @@ import org.apache.maven.search.api.SearchRequest;
 import org.apache.maven.search.api.SearchResponse;
 import org.apache.maven.search.api.request.Paging;
 import org.apache.maven.search.backend.indexer.IndexerCoreSearchBackendFactory;
-import org.eclipse.sisu.launch.InjectedTest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -46,7 +45,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /**
  * Offline UT for paging against an empty local index.
  */
-class IndexerCoreSearchBackendPagingTest extends InjectedTest {
+class IndexerCoreSearchBackendPagingTest {
     @Inject
     private Indexer indexer;
 
@@ -57,6 +56,7 @@ class IndexerCoreSearchBackendPagingTest extends InjectedTest {
 
     @BeforeEach
     void createContext() throws IOException {
+        Injector.create().discover(getClass().getClassLoader()).injectInstance(this);
         Path dir = Files.createTempDirectory("paging");
         context = indexer.createIndexingContext(
                 "paging",

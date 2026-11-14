@@ -31,8 +31,6 @@ import java.util.List;
 import java.util.Properties;
 import java.util.concurrent.TimeUnit;
 
-import com.google.inject.Guice;
-import com.google.inject.Module;
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.DefaultParser;
 import org.apache.commons.cli.Option;
@@ -41,6 +39,7 @@ import org.apache.commons.cli.ParseException;
 import org.apache.commons.cli.help.HelpFormatter;
 import org.apache.lucene.search.IndexSearcher;
 import org.apache.lucene.store.FSDirectory;
+import org.apache.maven.di.Injector;
 import org.apache.maven.index.ArtifactContext;
 import org.apache.maven.index.ArtifactInfo;
 import org.apache.maven.index.ArtifactScanningListener;
@@ -52,8 +51,6 @@ import org.apache.maven.index.packer.IndexPacker;
 import org.apache.maven.index.packer.IndexPackingRequest;
 import org.apache.maven.index.packer.IndexPackingRequest.IndexFormat;
 import org.apache.maven.index.updater.DefaultIndexUpdater;
-import org.eclipse.sisu.launch.Main;
-import org.eclipse.sisu.space.BeanScanning;
 
 import static java.util.Objects.requireNonNull;
 
@@ -150,9 +147,8 @@ public class NexusIndexerCli {
             showVersion();
         }
 
-        final Module app = Main.wire(BeanScanning.INDEX);
-
-        Components components = Guice.createInjector(app).getInstance(Components.class);
+        Components components = new Components();
+        Injector.create().discover(NexusIndexerCli.class.getClassLoader()).injectInstance(components);
 
         if (cli.hasOption(UNPACK)) {
             try {

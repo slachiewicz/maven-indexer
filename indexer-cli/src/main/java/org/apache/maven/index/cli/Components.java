@@ -18,18 +18,13 @@
  */
 package org.apache.maven.index.cli;
 
-import javax.inject.Inject;
-import javax.inject.Named;
-import javax.inject.Singleton;
-
 import java.util.Map;
 
+import org.apache.maven.api.di.Inject;
 import org.apache.maven.index.NexusIndexer;
 import org.apache.maven.index.context.IndexCreator;
 import org.apache.maven.index.packer.IndexPacker;
 
-@Named
-@Singleton
 public class Components {
     @Inject
     Map<String, IndexCreator> allIndexCreators;
